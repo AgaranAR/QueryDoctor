@@ -1,0 +1,8 @@
+psycopg[binary]>=3.3.0
+pydantic>=2.10.0
+python-dotenv>=1.0.0
+sqlglot>=25.0.0
+langgraph>=0.2.0
+langchain-google-genai>=2.0.0
+langchain-core>=0.3.0
+pytest>=8.0.0

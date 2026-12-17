@@ -1,0 +1,31 @@
+
+services:
+  postgres:
+    image: postgres:17
+    container_name: querydoctor-postgres
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: querydoctor
+      POSTGRES_USER: qd_admin
+      POSTGRES_PASSWORD: dev_only_password
+
+    ports:
+      - "5432:5432"
+
+    command:
+      - postgres
+      - -c
+      - shared_preload_libraries=pg_stat_statements
+
+    volumes:
+      - querydoctor_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U qd_admin -d querydoctor"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  querydoctor_data:
